@@ -21,7 +21,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
 # --- Installing FINALES
 COPY . /root/app
 WORKDIR /root/app
-RUN pip install -e .
+RUN pip install --no-cache-dir -e .
 WORKDIR /root
 
 # --- For when developing in the container
