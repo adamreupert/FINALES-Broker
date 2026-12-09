@@ -1,4 +1,4 @@
-FROM docker.io/python:3.12-slim
+FROM docker.io/python:3.11-slim
 
 # --- Installing relevant tools
 RUN apt-get update && \
