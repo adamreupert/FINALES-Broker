@@ -1,11 +1,14 @@
-FROM docker.io/continuumio/miniconda3:4.12.0
+FROM docker.io/python:3.12-slim
 
 # --- Installing relevant tools
 RUN apt-get update && \
     apt-get upgrade -y && \
-    apt-get install -y git vim screen
+    apt-get install -y --no-install-recommends git vim screen && \
+    rm -rf /var/lib/apt/lists/*
 
-RUN conda install \
+# --- Installing Python packages
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir \
     xarray \
     netCDF4 \
     bottleneck \
