@@ -12,11 +12,11 @@ RUN pip install --no-cache-dir --upgrade pip && \
     xarray \
     netCDF4 \
     bottleneck \
-    numpy \
+    numpy==1.23.5 \
     nodejs \
     pandas \
     matplotlib \
-    jupyterlab
+    jupyterlab==3.6.7
 
 # --- Installing FINALES
 COPY . /root/app
