@@ -1,7 +1,5 @@
-# FINALES 2
-next **F**ast **IN**tention **A**gnostic **LE**arning **S**erver
-
-This is the next generation of FINALES.
+# FINALES-Broker
+**F**ast **IN**tention **A**gnostic **LE**arning **S**ervice-Broker
 
 # Documents
 
@@ -9,31 +7,36 @@ Documents related to this project and its broader context can be found on the re
 
 # Setup of the Docker environment
 
-Follow these steps to set up Docker for deplying the latest development version of FINALES2.
+Follow these steps to set up Docker for deploying the latest development version of FINALES.
 
-1. You need an ssh key for the reposiory. You can follow this tutorial to set it up: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
+1. You need an ssh key for the repository. You can follow this tutorial to set it up: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
     1. If you encounter an error when running the command `$ ssh-keygen -t ed25519 -C "your_email@example.com"` stating, that the command is not found, try to type the command manually instead of copying and pasting it.
 
-1. Install Docker on your system (make sure to keep the WSL configuration unchanged)
+1. Install Docker on your system and make sure to keep the WSL configuration unchanged when using Windows. This build was tested on a proxmox-lxc (debian-13) container running docker (which was setup using the [Proxmox-VE-helper-scripts](https://community-scripts.org/scripts?q=docker&preview=docker))
 
-1. Download the docker file and the docker-compose.yml file from the FINALES2/.docker directory in the repository and save them to a directory of your choice
+1. Clone the repository to a directory of your choice
 
 1. Run the Docker container for the FINALES environment using the following commands:
 
-    1. In a terminal, navigate to the directory, where the two files are saved
+    1. In a terminal, navigate to the repository directory
 
-    1. Run `docker build -t finales:v0.1 .` (Do not overlook the trailing dot.)
+    1. Inside the FINALES-Broker directory run `docker build -t finales:v0.1 .` (Do not overlook the trailing dot.)
 
     1. Run `docker volume create finales_data`
 
-    1. Run `docker-compose up`\
-    The first two commands are only ran the first time and are used to create the image and the volume (for data persistence) respectively. The third command uses the image to start a container: it will block the terminal when it is executed but it can be stopped by pressing the <CTRL + C> keys. This will also stop the container, but then it can be restarted by running the command again. Once again, you don't need to re-create the image and the volume each time you restart the container (unless you specifically want to update the software inside the container or delete the old data), you just need to re-run this last command `docker-compose up`.
+    1. Navigate into the .docker/ directory containing the docker-compose.yml file
+
+    1. Run `docker compose up -d`\
+    The first two commands are only ran the first time and are used to create the image and the volume (for data persistence) respectively. The third command uses the image to start a container. The container can be started (`docker compose up -d`) and stopped (`docker compose down`) using this command.
 
         1. Modify environment variable to make endpoint for database dump applicable for the instance of the server \
-        If one wish to open the endpoint database-dump in the API for a user, allowing the user to download the entire database e.g. for an archiving tenant, first open the docker-compose.yml file. Here the environment variable KEY_DATABASE_DUMP_ENDPOINT_ACCESS defines the key the user needs to access the endpoint. The default variable is called "DEFAULT_KEY_PLACEHOLDER", which is the only string not allowed for secruity measure. Change the key and run 'docker-compose up' to initiate the newly defined environment variable as the key
+        If one wish to open the endpoint database-dump in the API for a user, allowing the user to download the entire database e.g. for an archiving tenant, first open the docker-compose.yml file. Here the environment variable KEY_DATABASE_DUMP_ENDPOINT_ACCESS defines the key the user needs to access the endpoint. The default variable is called "DEFAULT_KEY_PLACEHOLDER", which is the only string not allowed for security measure. Change the key and run 'docker-compose up' to initiate the newly defined environment variable as the key
 
 
-    1. Visit http://127.0.0.1:8888/lab?token=qwerty0123 in your browser to check, if the container is running or use the Docker desktop app for this
+    1. To look at the container logs use `docker compose logs -f`. It will reveal the IP-address of the Jupyter-server
+
+    1. Visit http://127.0.0.1:8888/lab?token=qwerty0123 in your browser to check, if the container is running or use the Docker desktop app for this\
+    The IP-address can be different depending on your docker setup it may use the ip adress of your host machine
 
 1. If you use VS code, download and install the following extensions:
     1. Docker
@@ -142,4 +145,8 @@ The tutorial I followed and further details can be found in the following two li
 
 # Acknowledgements
 
-This project received funding from the European Union’s [Horizon 2020 research and innovation programme](https://ec.europa.eu/programmes/horizon2020/en) under grant agreement [No 957189](https://cordis.europa.eu/project/id/957189) (BIG-MAP). The authors acknowledge BATTERY2030PLUS, funded by the European Union’s Horizon 2020 research and innovation program under grant agreement no. 957213. This work contributes to the research performed at CELEST (Center for Electrochemical Energy Storage Ulm-Karlsruhe) and was co-funded by the German Research Foundation (DFG) under Project ID 390874152 (POLiS Cluster of Excellence).
+## Original FINALES2 software 
+The original software implementation of [FINALES2](https://github.com/BIG-MAP/FINALES2), which was mirrored initially as a starting point, received funding from the European Union’s [Horizon 2020 research and innovation programme](https://ec.europa.eu/programmes/horizon2020/en) under grant agreement [No 957189](https://cordis.europa.eu/project/id/957189) (BIG-MAP). The authors acknowledge BATTERY2030PLUS, funded by the European Union’s Horizon 2020 research and innovation program under grant agreement no. 957213. This work contributes to the research performed at CELEST (Center for Electrochemical Energy Storage Ulm-Karlsruhe) and was co-funded by the German Research Foundation (DFG) under Project ID 390874152 (POLiS Cluster of Excellence).
+
+## FINALES-Broker
+The development continued .... 
