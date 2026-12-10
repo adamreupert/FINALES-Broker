@@ -6,11 +6,5 @@ WORKDIR /root/app
 RUN pip install --no-cache-dir -e .
 WORKDIR /root
 
-# --- For when developing in the container
-#RUN mkdir -p /root/.ssh
-#RUN echo 'Host github.com' > /root/.ssh/config
-#RUN echo '  HostName github.com' >> /root/.ssh/config
-#RUN echo '  IdentityFile ~/data/ssh_keys/github_key' >> /root/.ssh/config
-
-# ---
-CMD ["jupyter-lab","--ip=0.0.0.0","--no-browser","--allow-root"]
+# --- Starting jupyter notebook server on port 13371 --> Forwarded to 8889 on host
+CMD ["jupyter-lab","--ip=0.0.0.0","--no-browser","--allow-root","--port=13371"]

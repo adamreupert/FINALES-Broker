@@ -25,106 +25,38 @@ Follow these steps to set up Docker for deploying the latest development version
     1. Run `docker volume create finales_data`
 
     1. Navigate into the .docker/ directory containing the docker-compose.yml file
-
-    1. Run `docker compose up -d`\
-    The first two commands are only ran the first time and are used to create the image and the volume (for data persistence) respectively. The third command uses the image to start a container. The container can be started (`docker compose up -d`) and stopped (`docker compose down`) using this command.
-
-        1. Modify environment variable to make endpoint for database dump applicable for the instance of the server \
-        If one wish to open the endpoint database-dump in the API for a user, allowing the user to download the entire database e.g. for an archiving tenant, first open the docker-compose.yml file. Here the environment variable KEY_DATABASE_DUMP_ENDPOINT_ACCESS defines the key the user needs to access the endpoint. The default variable is called "DEFAULT_KEY_PLACEHOLDER", which is the only string not allowed for security measure. Change the key and run 'docker-compose up' to initiate the newly defined environment variable as the key
-
-
-    1. To look at the container logs use `docker compose logs -f`. It will reveal the IP-address of the Jupyter-server
-
-    1. Visit http://127.0.0.1:8888/lab?token=qwerty0123 in your browser to check, if the container is running or use the Docker desktop app for this\
-    The IP-address can be different depending on your docker setup it may use the ip adress of your host machine
-
-1. If you use VS code, download and install the following extensions:
-    1. Docker
-    1. Dev Containers
-
-1. Open the Docker Desktop application
-
-1. Click on the Docker icon in the left sided navigation bar in VS Code and start the container called finalesv0.1
-
-1. Click on the icon for the remote explorer in the left sided navigation bar in VS Code
-
-1. Find the finales2 docker in the list (if you did not run any other containers before, it is the first one in the list under the drop-down menu in DevContainers), hover over it and click the left most icon that pops up
-
-1. This opens a new VS Code window within the Docker
-
-1. Open the root folder `/`
-
-1. Navigate to the directory called "data"
-
-1. Create a folder called "ssh_keys"
-
-1. Create a file called "github_key" and add your private key to this file
-
-1. Navigate into the "ssh_keys" directory
-
-1. Use the command `chmod 400 github_key` to change the permissions of the "github_key" file to read only
-
-1. Navigate back to the "data" directory and clone the FINALES2 Github repository
-
-# Get started with FINALES2
-
-1. Install the FINALES2 package in editable mode
-    1. Navigate to the FINALES2 repository in the Docker
-    1. `pip install -e .`
-
-# Start FINALES2
-
-1. Initialize the database of FINALES by running `finales db init`
-
-1. Populate the database with dummy values, if you need to retrieve data for your tests by running `finales devtest populate-db`
-
-1. Start the FINALES server by running `finales server start --ip 0.0.0.0`
-
-# Make FINALES2 accessible from within a network
-1. Follow all the above instructions
-
-1. Stop the Docker image
-
-1. Ping the host, which ran your docker from within the network and make sure this is successful
-
-1. Change the line number 7 in the docker-compose.yml to `- "8888:13372"`
-
-1. Add the following below line number 12 inside the finales seciton
+  
+    1. Ping the host, which ran your docker from within the network and make sure this is successful. Once you identified the IP-Address edit the yml-file e.g. using nano `nano docker-compose.yml` and add the IP-Adress in the extra-hosts section.
    ```
    extra_hosts:
-   - "FINALEShost:<the IP of your host in the network>"
-   ```
+       - FINALEShost:<the IP of your host in the network>
+   ``` 
 
-1. Save the .yml file
+    1. Run `docker compose up -d`\
+    The first two commands (`docker build -t finales:v0.1 .` and `docker volume create finales_data`) are only ran the first time and are used to create the image and the volume (for data persistence) respectively. The third command uses the image/docker_compose.yml to start the container. The container can be composed (`docker compose up -d`) and decomposed (`docker compose down`) using these commands. Once composed you can start and stop the docker container using `docker start docker-finales-1` and `docker stop docker-finales-1` respectively. Running containers can be monitored using `docker ps`, while all containers (running and stopped once) can be displayed with `docker ps -a`. To look at the container logs use `docker compose logs -f`.  
 
-1. Open the Dockerfile and change line 26 to the following `CMD ["jupyter-lab","--ip=0.0.0.0", "--no-browser","--allow-root","--port=13371"]`
+        1. Skip if SQL-database should not be exposed: Modify environment variable to make endpoint for database dump applicable for the instance of the server \
+        If one wish to open the endpoint database-dump in the API for a user, allowing the user to download the entire database e.g. for an archiving tenant, first open the docker-compose.yml file. Here the environment variable KEY_DATABASE_DUMP_ENDPOINT_ACCESS defines the key the user needs to access the endpoint. The default variable is called "DEFAULT_KEY_PLACEHOLDER", which is the only string not allowed for security measure. Change the key and run 'docker-compose up' to initiate the newly defined environment variable as the key
 
-1. Save the Dockerfile
+    1. Visit `http://<the IP of your docker host machine in the network>:8887/lab?token=qwerty0123` in your browser to check, if the container is running. If everything works it should open a jupyter lab notebook in your web browser.\
+    You can select another passwort/port to the jupyter notebook by updating the docker_compose.yml (keep in mind to freshly compose it then)
+  
+# Start of the FINALES2-Server
 
-1. Open a terminal and navigate to the directory, in which the Dockerfile and the docker-compose.yml file are saved
+1. Click on the terminal option on the jupyter notebook to have direct access to the docker container environment  
+  
+1. Initialize the database of FINALES by running `finales db init` in the jupyter terminal
 
-1. Run the Docker container for the FINALES environment using the following commands:
+1. Add a first user using `finales db add user <user name>` in the jupyter termional. You are then two times requested to provide also a user password. 
 
-    1. In a terminal, navigate to the directory, where the two files are saved
+1. Start the FINALES server by running `finales server start --ip 0.0.0.0 --port 13372`.
 
-    1. Run `docker build -t finales:v0.1 .` (Do not overlook the trailing dot.)
+1. Open a new browser tab and enter `http://<the IP of your docker host machine in the network>:8888/docs` to access the server interface.
 
-    1. Run `docker volume create finales_data`
+1. Press on the top right Authorize button and log in using the credentials you just created in the steps before.
 
-    1. Run `docker-compose up`
+1. Congratulations, you've successfully setup the FINALES2 server!   
 
-1. Follow the steps described under Start FINALES2 except for the last one. Exchange this to be `finales server start --ip 0.0.0.0 --port 13372`
-
-1. Check the connection by running the following command on another computer *in the same network*
-   ```
-   python
-   mport requests
-
-    r = requests.get('http://<the IP of your host in the network>:8888')
-
-    print(r.status_code)
-    ```
-    The response should be 200 and the server should also show a response 200
 
 # Local installation of the package
 

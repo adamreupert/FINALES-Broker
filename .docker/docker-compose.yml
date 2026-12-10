@@ -1,12 +1,13 @@
-# By ramirezfranciscof
-
 version: "3"
 
 services:
   finales:
     image: finales:v0.1
     ports:
-      - 8888:8888
+      - 8887:13371
+      - 8888:13372
+    extra_hosts:
+      - FINALEShost:
     volumes:
       - finales_data:/root/data
     environment:
