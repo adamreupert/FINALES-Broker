@@ -1,5 +1,5 @@
 # FINALES-Broker
-**F**ast **IN**tention **A**gnostic **LE**arning **S**ervice-Broker
+**F**ast **IN**tention **A**gnostic **LE**arning **S**emantic-Broker
 
 # Documents
 
