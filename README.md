@@ -1,33 +1,33 @@
 # FINALES-B
-**F**ast **IN**tention **A**gnostic **L**ightweight **E**xtensible **S**ervice-**B**roker\\
-\\
-The utilized REST-API allows the transmission of HTTP Requests and Results in a **Fast** manner. and only checks for a valid submission schema to prevent malicious code injection. It is otherwise **Intention Agnostic** as it does not look for the needs or assigns tasks to a respective tennant. As it is packed in a docker container and only communicates traffic, it is **Lightweight** and easy to setup. It's capapbilities and registered schmeas are **Extensible** so they can be extended on runtime. FINALES main purpose is to act as a **Service-Broker** like an exchange platform to communicate requests, results between registered tenants and the original requester(-tennants). FINALES-B is a fork/continuation of the [FINALES2](https://github.com/BIG-MAP/FINALES2) devopment which originated from the BIGMAP project. More info about htis project is provided at he bottom of this page (Acknowledgement section).
+**F**ast **IN**tention **A**gnostic **L**ightweight **E**xtensible **S**ervice-**B**roker\
+\
+The utilized REST-API allows the transmission of HTTP Requests and Results in a **Fast** manner. and only checks for a valid submission schema to prevent malicious code injection. It is otherwise **Intention Agnostic** as it does not look for the needs or assigns tasks to a respective tenant. As it is packed in a docker container and only communicates traffic, it is **Lightweight** and easy to setup. It's capabilities and registered schemas are **Extensible** so they can be extended on runtime adding more functionality, new individual measurement instruments, even new lab capabilities. FINALES main purpose is to act as a **Service-Broker** like an exchange platform to communicate requests, results between registered tenants and the original requester(-tenants). FINALES-B is a fork/continuation of the [FINALES2](https://github.com/BIG-MAP/FINALES2) development which originated from the BIGMAP project. More info about this project is provided at he bottom of this page (Acknowledgement section).
 
-# Documents
+## Documents
 
-## Regarding the usage and setup of FINALES
-Documents related to this project and its broader context can be found on the respective [Wiki page](https://github.com/BIG-MAP/FINALES2/wiki/Links) of this project.
-## Regarding the implementation of schemas
-Have a look at the original [FINALES2_schemas](https://github.com/BIG-MAP/FINALES2_schemas) repo and its detailed [wiki](https://github.com/BIG-MAP/FINALES2_schemas/wiki) (wiki is more up to date than the main readme).
-## Regarding the implementation of tenants
-To setup a tenant (json schema) have a look int he [Wiki page of the FINALES2 repo](https://github.com/BIG-MAP/FINALES2/wiki/Links) \\
-\\
-Already develped tenanrts are:\
-- A tenant to orchestrate more complex requests, splits them in smaller requests based on the other tenants
-[FINALES_Overlort_tenant](https://github.com/BIG-MAP/FINALES_Overlort_tenant)\
-- An end of life prediction tenant who anlyses gcpl data and predicts cell life times
-[EOL Degradation Tenant](https://github.com/BIG-MAP/eol_degradation_tenant)\
-- The tenant for the [AutoBASS](https://github.com/Helge-Stein-Group/AutoBASS) system @MAP-Ulm
-[FINALES_AutoBASS_tenant](https://github.com/BIG-MAP/FINALES_AutoBASS_tenant)\
-- A tenant that interacts with an Arbin battery cycler @MAP-Ulm
-[FINALES_Cycler_tenant](https://github.com/BIG-MAP/FINALES_Cycler_tenant)\
-- A tenant that interacts with the [ASAB](https://github.com/Helge-Stein-Group/ASAB) system @MAP-Ulm
-[FINALES_ASAB_tenant](https://github.com/BIG-MAP/FINALES_ASAB_tenant)\
-- A transportation tenant that monitors movements of components e.g. chemicals, coin cells, ... between two places (A-->B)
-[FINALES_Transportation_tenant](https://github.com/BIG-MAP/FINALES_Transportation_tenant)\
+### Regarding the usage and setup of FINALES
+Documents related to this project and its broader context can be found on the respective [wiki page](https://github.com/BIG-MAP/FINALES2/wiki) of this project.
+### Regarding the implementation of schemas
+Have a look at the original [FINALES2_schemas](https://github.com/BIG-MAP/FINALES2_schemas) repository and its detailed [wiki](https://github.com/BIG-MAP/FINALES2_schemas/wiki) (wiki is more up to date than the main readme).
+### Regarding the implementation of tenants
+To setup a tenant (JSON schema) have a look int he [Wiki page of the FINALES2 repository](https://github.com/BIG-MAP/FINALES2/wiki)\
+\
+Already developed tenants are:
+- A tenant to orchestrate more complex requests, splits them in smaller requests based on the other tenants\
+[FINALES_Overlort_tenant](https://github.com/BIG-MAP/FINALES_Overlort_tenant)
+- An end of life prediction tenant who analyses cycling data and predicts cell life times\
+[EOL Degradation Tenant](https://github.com/BIG-MAP/eol_degradation_tenant)
+- The tenant for the [AutoBASS](https://github.com/Helge-Stein-Group/AutoBASS) system @MAP-Ulm\
+[FINALES_AutoBASS_tenant](https://github.com/BIG-MAP/FINALES_AutoBASS_tenant)
+- A tenant that interacts with an Arbin battery cycler @MAP-Ulm\
+[FINALES_Cycler_tenant](https://github.com/BIG-MAP/FINALES_Cycler_tenant)
+- A tenant that interacts with the [ASAB](https://github.com/Helge-Stein-Group/ASAB) system @MAP-Ulm\
+[FINALES_ASAB_tenant](https://github.com/BIG-MAP/FINALES_ASAB_tenant)
+- A transportation tenant that monitors movements of components e.g. chemicals, coin cells, ... between two places (A-->B)\
+[FINALES_Transportation_tenant](https://github.com/BIG-MAP/FINALES_Transportation_tenant)
 
 
-# Setup of the Docker environment
+## Setup of the Docker environment
 
 Follow these steps to set up Docker for deploying the latest development version of FINALES.
 
@@ -56,15 +56,15 @@ Follow these steps to set up Docker for deploying the latest development version
         If one wish to open the endpoint database-dump in the API for a user, allowing the user to download the entire database e.g. for an archiving tenant, first open the docker-compose.yml file. Here the environment variable KEY_DATABASE_DUMP_ENDPOINT_ACCESS defines the key the user needs to access the endpoint. The default variable is called "DEFAULT_KEY_PLACEHOLDER", which is the only string not allowed for security measure. Change the key and run 'docker-compose up' to initiate the newly defined environment variable as the key
 
     1. Visit `http://<the IP of your docker host machine in the network>:8887/lab?token=qwerty0123` in your browser to check, if the container is running. If everything works it should open a jupyter lab notebook in your web browser.\
-    You can select another passwort/port to the jupyter notebook by updating the docker_compose.yml (keep in mind to freshly compose it then)
+    You can select another password/port to the jupyter notebook by updating the docker_compose.yml (keep in mind to freshly compose it then)
   
-# Start of the FINALES2-Server
+## Start of the FINALES2-Server
 
 1. Click on the terminal option on the jupyter notebook to have direct access to the docker container environment  
   
 1. Initialize the database of FINALES by running `finales db init` in the jupyter terminal
 
-1. Add a first user using `finales db add user <user name>` in the jupyter termional. You are then two times requested to provide also a user password. 
+1. Add a first user using `finales db add user <user name>` in the jupyter terminal. You are then two times requested to provide also a user password. 
 
 1. Start the FINALES server by running `finales server start --ip 0.0.0.0 --port 13372`.
 
@@ -75,7 +75,7 @@ Follow these steps to set up Docker for deploying the latest development version
 1. Congratulations, you've successfully setup the FINALES2 server!   
 
 
-# Local installation of the package
+## Local installation of the package
 
 The FINALES2 repository has a file structure, which allows it to be installed like a regular Python package using pip. For this to work, please follow the steps below:
 
@@ -92,10 +92,10 @@ The tutorial I followed and further details can be found in the following two li
 [https://packaging.python.org/en/latest/tutorials/packaging-projects/](https://packaging.python.org/en/latest/tutorials/packaging-projects/)
 
 
-# Acknowledgements
+## Acknowledgements
 
-## Original FINALES2 software 
+### Original FINALES2 software 
 The original software implementation of [FINALES2](https://github.com/BIG-MAP/FINALES2), which was mirrored initially as a starting point, received funding from the European Union’s [Horizon 2020 research and innovation programme](https://ec.europa.eu/programmes/horizon2020/en) under grant agreement [No 957189](https://cordis.europa.eu/project/id/957189) (BIG-MAP). The authors acknowledge BATTERY2030PLUS, funded by the European Union’s Horizon 2020 research and innovation program under grant agreement no. 957213. This work contributes to the research performed at CELEST (Center for Electrochemical Energy Storage Ulm-Karlsruhe) and was co-funded by the German Research Foundation (DFG) under Project ID 390874152 (POLiS Cluster of Excellence).
 
-## FINALES-Broker
+### FINALES-Broker
 The development continued .... 
