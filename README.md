@@ -48,13 +48,14 @@ Follow these steps to set up Docker for deploying the latest development version
     1. Navigate into the .docker/ directory containing the docker-compose.yml file
   
     1. Ping the host, which ran your docker from within the network and make sure this is successful. Once you identified the IP-Address edit the yml-file e.g. using nano `nano docker-compose.yml` and add the IP-Adress in the extra-hosts section.
-   ```
-   extra_hosts:
-       - FINALEShost:<the IP of your host in the network>
-   ``` 
+       ```
+       extra_hosts:
+           - FINALEShost:<the IP of your host in the network>
+       ```
 
-        1. Skip if SQL-database should not be exposed: Modify environment variable to make endpoint for database dump applicable for the instance of the server \
-        If one wish to open the endpoint database-dump in the API for a user, allowing the user to download the entire database e.g. for an archiving tenant, first open the docker-compose.yml file. Here the environment variable KEY_DATABASE_DUMP_ENDPOINT_ACCESS defines the key the user needs to access the endpoint. The default variable is called "DEFAULT_KEY_PLACEHOLDER", which is the only string not allowed for security measure. Change the key and run 'docker-compose up' to initiate the newly defined environment variable as the key
+
+   1. Skip if SQL-database should not be exposed: Modify environment variable to make endpoint for database dump applicable for the instance of the server \
+   If one wish to open the endpoint database-dump in the API for a user, allowing the user to download the entire database e.g. for an archiving tenant, first open the docker-compose.yml file. Here the         environment variable KEY_DATABASE_DUMP_ENDPOINT_ACCESS defines the key the user needs to access the endpoint. The default variable is called "DEFAULT_KEY_PLACEHOLDER", which is the only string not           allowed for security measure. Change the key and run 'docker-compose up' to initiate the newly defined environment variable as the key
 
     1. Run `docker compose up -d`\
     The first two commands (`docker build -t finales:v0.1 .` and `docker volume create finales_data`) are only ran the first time and are used to create the image and the volume (for data persistence) respectively. The third command uses the image/docker_compose.yml to start the container. The container can be composed (`docker compose up -d`) and decomposed (`docker compose down`) using these commands. Once composed you can start and stop the docker container using `docker start docker-finales-1` and `docker stop docker-finales-1` respectively. Running containers can be monitored using `docker ps`, while all containers (running and stopped once) can be displayed with `docker ps -a`. To look at the container logs use `docker compose logs -f`.
