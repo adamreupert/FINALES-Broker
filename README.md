@@ -1,20 +1,37 @@
 # FINALES-B
-**F**ast **IN**tention **A**gnostic **LE**arning **S**emantic-**B**roker
+**F**ast **IN**tention **A**gnostic **L**ightweight **E**xtensible **S**ervice-**B**roker\\
+\\
+The utilized REST-API allows the transmission of HTTP Requests and Results in a **Fast** manner. and only checks for a valid submission schema to prevent malicious code injection. It is otherwise **Intention Agnostic** as it does not look for the needs or assigns tasks to a respective tennant. As it is packed in a docker container and only communicates traffic, it is **Lightweight** and easy to setup. It's capapbilities and registered schmeas are **Extensible** so they can be extended on runtime. FINALES main purpose is to act as a **Service-Broker** like an exchange platform to communicate requests, results between registered tenants and the original requester(-tennants). FINALES-B is a fork/continuation of the [FINALES2](https://github.com/BIG-MAP/FINALES2) devopment which originated from the BIGMAP project. More info about htis project is provided at he bottom of this page (Acknowledgement section).
 
 # Documents
 
-Documents related to this project and its broader context can be found on the respective Wiki page of this project: [https://github.com/BIG-MAP/FINALES2/wiki/Links](https://github.com/BIG-MAP/FINALES2/wiki/Links)
+## Regarding the usage and setup of FINALES
+Documents related to this project and its broader context can be found on the respective [Wiki page](https://github.com/BIG-MAP/FINALES2/wiki/Links) of this project.
+## Regarding the implementation of schemas
+Have a look at the original [FINALES2_schemas](https://github.com/BIG-MAP/FINALES2_schemas) repo and its detailed [wiki](https://github.com/BIG-MAP/FINALES2_schemas/wiki) (wiki is more up to date than the main readme).
+## Regarding the implementation of tenants
+To setup a tenant (json schema) have a look int he [Wiki page of the FINALES2 repo](https://github.com/BIG-MAP/FINALES2/wiki/Links) \\
+\\
+Already develped tenanrts are:\
+- A tenant to orchestrate more complex requests, splits them in smaller requests based on the other tenants
+[FINALES_Overlort_tenant](https://github.com/BIG-MAP/FINALES_Overlort_tenant)\
+- An end of life prediction tenant who anlyses gcpl data and predicts cell life times
+[EOL Degradation Tenant](https://github.com/BIG-MAP/eol_degradation_tenant)\
+- The tenant for the [AutoBASS](https://github.com/Helge-Stein-Group/AutoBASS) system @MAP-Ulm
+[FINALES_AutoBASS_tenant](https://github.com/BIG-MAP/FINALES_AutoBASS_tenant)\
+- A tenant that interacts with an Arbin battery cycler @MAP-Ulm
+[FINALES_Cycler_tenant](https://github.com/BIG-MAP/FINALES_Cycler_tenant)\
+- A tenant that interacts with the [ASAB](https://github.com/Helge-Stein-Group/ASAB) system @MAP-Ulm
+[FINALES_ASAB_tenant](https://github.com/BIG-MAP/FINALES_ASAB_tenant)\
+- A transportation tenant that monitors movements of components e.g. chemicals, coin cells, ... between two places (A-->B)
+[FINALES_Transportation_tenant](https://github.com/BIG-MAP/FINALES_Transportation_tenant)\
+
 
 # Setup of the Docker environment
 
 Follow these steps to set up Docker for deploying the latest development version of FINALES.
 
-1. You need an ssh key for the repository. You can follow this tutorial to set it up: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
-    1. If you encounter an error when running the command `$ ssh-keygen -t ed25519 -C "your_email@example.com"` stating, that the command is not found, try to type the command manually instead of copying and pasting it.
-
-1. Install Docker on your system and make sure to keep the WSL configuration unchanged when using Windows. This build was tested on a proxmox-lxc (debian-13) container running docker (which was setup using the [Proxmox-VE-helper-scripts](https://community-scripts.org/scripts?q=docker&preview=docker))
-
-1. Clone the repository to a directory of your choice
+1. Clone the repository to a directory of your choice on the docker containing operating system
 
 1. Run the Docker container for the FINALES environment using the following commands:
 
